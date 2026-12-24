@@ -1,6 +1,5 @@
 # interchr-toolkit
-<img width="300" height="300" alt="logo_square" src="https://github.com/user-attachments/assets/ed3804aa-76c1-4a19-943f-9224bdefaad2" />
-
+<img width="300" height="300" alt="gh_bunny_logo" src="https://github.com/user-attachments/assets/65ea0275-f78b-4f4a-acdd-e2b9929008be" />
 
 Welcome! Here are three user-friendly tools for studying inter-chromosomal genome organization from Hi-C / dip-C data:
 
