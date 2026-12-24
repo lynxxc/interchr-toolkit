@@ -1,6 +1,7 @@
 # interchr-toolkit
+<img width="1385" height="1387" alt="bunny_logo" src="https://github.com/user-attachments/assets/ed0007f5-81ca-4547-99ac-51788d503e7c" />
 
-Three user-friendly tools for inter-chromosomal genome organization from Hi-C / dip-C data:
+Welcome! Here are three user-friendly tools for studying inter-chromosomal genome organization from Hi-C / dip-C data:
 
 | Tool | What it does | Folder |
 |---|---|---|
