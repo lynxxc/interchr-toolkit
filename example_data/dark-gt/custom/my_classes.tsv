@@ -1,0 +1,3 @@
+# label	role	resolve	description
+betaSat	anchor	ALL	beta satellite arrays (my repeat of interest)
+otherSat	exclude	.	all other satellites: neither anchor nor genomic partner

@@ -1,0 +1,37 @@
+name: interchr-toolkit
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - python=3.11
+  # numerics / plotting
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - matplotlib
+  - seaborn
+  - pyyaml
+  # graph clustering (intergroups)
+  - python-igraph
+  - leidenalg
+  - pynndescent
+  - umap-learn
+  # genomics
+  - pysam
+  - hictkpy>=1.4
+  - samtools
+  - htslib
+  - bwa
+  - minimap2
+  - bedtools
+  - pigz
+  - gawk
+  - k8
+  # phasing (dip-novo)
+  - hifiasm
+  - hapcut2
+  - bcftools
+  - pip
+  - pip:
+      - run-dipc==1.9.9

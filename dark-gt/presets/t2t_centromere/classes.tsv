@@ -1,0 +1,23 @@
+# Dark-GT class table - T2T-CHM13 centromere preset (use with a BED made by censat_to_classes.py)
+# label	role	resolve	description
+# Anchors (priority = row order). resolve: ALL = any chromosome; list = only these are trusted; none = aggregate only.
+alphaHOR_active	anchor	ALL	active alpha-satellite HOR array (kinetochore); chromosome-specific
+HSat2	anchor	chr1,chr16	human satellite 2; chromosome calls trusted only for chr1 and chr16 (set ALL to keep every call)
+HSat3	anchor	chr9,chrY	human satellite 3; chromosome calls trusted only for chr9 and chrY (set ALL to keep every call)
+rDNA	anchor	none	45S rDNA arrays (nucleolar organisers); shared by the acrocentrics, aggregate only
+# Repetitive but not analysed: neither an anchor nor a valid genomic partner
+alphaHOR_inactive	exclude	.	inactive alpha HOR
+alphaHOR_divergent	exclude	.	divergent alpha HOR
+alpha_mono	exclude	.	monomeric alpha satellite
+HSat1	exclude	.	HSat1
+HSat1A	exclude	.	HSat1A
+HSat1B	exclude	.	HSat1B
+HSat4	exclude	.	HSat4
+HSat5	exclude	.	HSat5
+bsat	exclude	.	beta satellite
+gsat	exclude	.	gamma satellite
+censat	exclude	.	other centromeric satellites
+tar	exclude	.	TAR1
+other_cen	exclude	.	unclassified centromeric satellite
+# Unique sequence inside the cenSat annotation
+ct	genome	.	centromere transition region (unique flanking sequence) = genome

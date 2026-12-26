@@ -1,0 +1,52 @@
+# intergroups pipeline -- example configuration (synthetic tutorial data).
+# Run from the repository root:
+#   bash intergroups/run_intergroups.sh intergroups/config.example.yaml
+# Paths are relative to the directory you run from; paths inside the manifest
+# are relative to the manifest file.
+
+manifest: example_data/intergroups/manifest.tsv     # pseudobulk_id, path, annotation columns
+chrom_sizes: example_data/intergroups/genome.chrom.sizes
+outdir: results/intergroups_example
+res: 1000000          # bin size (bp). Production human default: 2500000
+threads: 4            # parallel readers in the feature step
+
+features:
+  min_inter: 1.0e5    # drop pseudobulks with fewer autosomal inter-chr contacts.
+                      # Production default 1.0e7; the example data are shallow.
+  min_cells: 0        # needs an n_cells manifest column; 0 = off
+  chroms: null        # e.g. [chr1, chr2, chr3]; null = all autosomes in chrom_sizes
+
+integrate:
+  max_pcs: 50
+  seed: 42
+
+cluster:
+  resolution: 2.0     # Leiden RBConfiguration resolution
+  knn: 15
+  seed: 42
+  sweep: [0.5, 1.0, 2.0, 4.0]   # optional: summary table only; [] to skip
+
+filter:
+  stripe: 0.50        # drop if hub_partner_frac >= this
+  min_contig: 0.60    # drop if contiguity < this
+  min_pixels: 200     # drop if fewer pixels. Production default 3000 (2.5 Mb, human,
+                      # ~650k pixels); the example genome has ~67k pixels.
+
+enrichment:
+  annot_cols: [cell_class, lineage]   # manifest columns drawn as colour strips
+
+cpg:
+  bedgraph: example_data/intergroups/cpg_500kb.bedGraph   # or set fasta: genome.fa
+  fasta: null
+  quantiles: 20
+
+# NAME:COLUMN:A_VALUES:B_VALUES  ('|' separates values; B may be 'rest')
+contrasts:
+  - neuron_vs_nonneuron:lineage:neuron:non-neuron
+  - glia_vs_rest:cell_class:Glia:rest
+  - vascular_vs_rest:cell_class:Vascular:rest
+  - neuronA_vs_neuronB:cell_class:NeuronA:NeuronB
+contrast_welch: false   # true = Welch's t-test; false = equal-variance (default)
+
+maps:
+  umap: true            # 2-D pixel UMAP for display (adds ~1 min on the example)

@@ -1,0 +1,6 @@
+# Dark-GT class table - mouse pericentromeric satellites (use with a BED made by rmsk_to_classes.py)
+# Mouse centromeres are acrocentric and their satellites are near-identical across chromosomes,
+# so neither class is chromosome-resolved (resolve = none -> total/aggregate tracks only).
+# label	role	resolve	description
+majorSat	anchor	none	major satellite (GSAT_MM), pericentromeric heterochromatin / chromocenters
+minorSat	anchor	none	minor satellite (SYNREP_MM, CENSAT_MC), centromere core

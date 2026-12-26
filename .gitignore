@@ -1,0 +1,10 @@
+bin/
+tools_src/
+*_out/
+results/
+__pycache__/
+*.pyc
+.DS_Store
+work/
+*_test_out/
+dark-gt_test_out/
